@@ -1,5 +1,5 @@
 section {
-    padding: 1rem;
+    padding: 2rem;
 }
 
 .title {
@@ -19,4 +19,12 @@ img {
 .blog-container {
     margin: auto;
     max-width: 60rem;
+}
+
+figure {
+    margin: 2rem;
+}
+
+figcaption {
+    font-style: italic;
 }
