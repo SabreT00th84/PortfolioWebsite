@@ -1,0 +1,85 @@
+---
+layout: post
+title: Automata in Wi-Fi Security
+featured_image: Images/WPA3-FSM.png
+---
+<section class="blog-container">
+    <article>
+        <p>
+            There are many applications of automata in the real world.
+            From compiler and hardware design to security and robotics testing,
+            automata are a powerful tool to mathematically simulate and analyse
+            the behaviour of different systems.
+        </p>
+        <p>
+            Automata come in a variety of different types,
+            but the fundamental aim of them is to create a mathematical model
+            that accepts a language. A language can be anything from a spoken
+            language to a function to a set of instructions but is essentially
+            a set of accepted words (strings of symbols) based on a set of rules.
+            Some languages are defined by more complex rules so require more complex
+            automata with more logical computational power to accept them.
+        </p>
+        <p>
+            At the lowest level of complexity, we have regular languages which are accepted by
+            Finite State Machines (FSAs) and Deterministic Finite Automata (DFAs).
+            These are machines which have a set of states and rules which allow transitions
+            from state to state. These are used in security and robotics testing as well as
+            lexical analysis in compilers. At the next level of complexity, we have context free languages
+            which are accepted by Push Down Automata (PDAs) and Context Free Grammars (CFGs).
+            These are mainly used in syntax checking in compiler design, for example to ensure that
+            the number of opening brackets matches the number of closing brackets. The next level of complexity
+            encompasses all context sensitive languages. These are accepted by Linear Bound Automata and
+            Attribute Grammars and are mainly used in compilers to ensure code is contextually correct,
+            for example a String is only stored in a variable which has the type String. The highest
+            level of complexity defines recursively enumerable languages which are accepted by
+            Turing Machines and dual stack PDAs. These are normally used as a way to prove the theoretical
+            limit of computation. Any language that cannot be accepted by a Turing machine cannot be accepted
+            by any other automaton or computer.
+        </p>
+        <p>
+            A recent application of DFAs is in the management of authentication in the WPA3 Dragonfly protocol.
+            The new protocol, released in 2018, uses elliptic curve cryptography to construct a zero-knowledge
+            proof proving the client knows the WiFi password. This means it does not reveal any information
+            about the actual password in packets sent between the client and the access point.
+            It uses the password along with MAC addresses to calculate a point on an elliptic curve.
+            This point is then multiplied by different random numbers from which the client sends two values,
+            the scalar and the element to the access point. The access point also calculates
+            the point on the elliptic curve and sends its scalar and element values to the client.
+            The client and access point use these values to calculate a shared secret which should be
+            the same on both devices.  Both devices then hash this and send it to each other.
+            The received hash is checked against the calculated value and if it is the same,
+            the client is allowed to connect to the network.
+        </p>
+        <p>
+            The backbone of this protocol is an optimised DFA which accepts symbols of events that occur
+            during the authentication process. Here is a simplified illustration of the automaton:
+        </p>
+        <figure>
+            <img src="{{ 'Images/WPA3-FSM.png' | relative_url }}" alt="FSM">
+            <figcaption>Simplified DFA from the WPA3 Dragonfly Protocol</figcaption>
+        </figure>
+        <p>
+            The real automaton has many more events defined but I've simplified it to help
+            understand the general flow. The automaton is essential to ensuring the security of
+            the protocol. It ensures that an attacker cannot skip a step of the authentication process
+            as the accepted state cannot be reached without passing through every other state first.
+            If the password is incorrect, the hashes of the shared secrets will not match so the
+            automaton goes back to the initial state which means new random values will be used to
+            scramble the scalar and element values. This prevents an attacker from gaining information
+            about the password by simply analysing which parts of the scalar and element stay the same
+            between attempts.
+        </p>
+        <p>
+            The beauty of this approach is that it is extremely secure as the attacker
+            cannot skip a step in the authentication process. It is also very fast and
+            easy to understand and test as the automaton can be followed and run directly.
+        </p>
+        <p>
+            In conclusion, automata are an essential tool to define mathematical machines which can
+            accept languages of symbols or even events. DFAs in particular, help to ensure
+            a final state cannot be reached without following a certain route of transitions,
+            granting granular control over the normal flow of a system.
+        </p>
+    </article>
+</section>
