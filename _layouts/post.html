@@ -20,7 +20,9 @@
         <img src="{{ page.featured_image | relative_url }}" alt="Featured Image"><br>
         <time datetime="{{ page.date }}">{{ page.date | date: "%-d %B %Y" }}</time>
     </section>
-    {{ content }}
+    <section class="blog-container">
+        {{ content }}
+    </section>
 </main>
 {% include footer.html %}
 </body>
