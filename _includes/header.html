@@ -18,7 +18,7 @@
         <a href="{{ '/skills' | relative_url }}" class="{% if  page.name == 'skills.html'%}active{% endif %}">
             Skills
         </a>
-        <a href="{{ '/blog' | relative_url }}" class="{% if  page.name == 'blog.html'%}active{% endif %}">
+        <a href="{{ '/blog' | relative_url }}" class="{% if  page.url contains '/blog'%}active{% endif %}">
             Blog
         </a>
     </nav>
