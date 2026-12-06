@@ -1,0 +1,22 @@
+section {
+    padding: 1rem;
+}
+
+.title {
+    background-color: #F5F5F5;
+    text-align: center;
+}
+
+.title>img {
+    max-width: 30rem;
+    margin: 1rem;
+}
+
+img {
+    max-width: 100%;
+}
+
+.blog-container {
+    margin: auto;
+    max-width: 60rem;
+}

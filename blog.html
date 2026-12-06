@@ -7,6 +7,13 @@ extra_css: /CSS/blog.css
     <h1>Blog</h1>
     <img src="{{ 'Images/file-icon.svg' | relative_url }}" alt="Add file icon">
 </section>
-<section class="blog-container">
-    <p>Coming Soon!</p>
+<section class="blog-grid">
+   {% for post in site.posts %}
+        <article class="blog-post">
+            <img src="{{ post.featured_image | relative_url }}" alt="Featured image">
+            <a href="{{ post.url }}"><h2>{{ post.title }}</h2></a>
+            <time datetime="{{ post.date }}">{{ post.date | date: "%-d %B %Y" }}</time>
+            <p>{{ post.excerpt | strip_html }}</p>
+        </article>
+   {% endfor %}
 </section>
